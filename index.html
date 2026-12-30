@@ -379,6 +379,55 @@
             .profile-img { width: 200px; height: 200px; }
             .second-img, .third-img, .fourth-img, .fifth-img { width: 80px; height: 80px; }
         }
+
+        /* ===== Advanced additions ===== */
+        section[id] { scroll-margin-top: 80px; }
+        #particles { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+        nav a.active { color: var(--primary); }
+        nav a.active::after { width: 100%; }
+
+        .marquee { overflow: hidden; padding: 1rem 0; background: var(--card-bg); box-shadow: 0 5px 15px var(--shadow-color); }
+        .marquee-track { display: flex; width: max-content; animation: marquee 30s linear infinite; }
+        .marquee:hover .marquee-track { animation-play-state: paused; }
+        .marquee-track span { white-space: nowrap; padding: 0 2rem; font-weight: 600; }
+        .marquee-track i { color: var(--primary); margin-right: 0.5rem; }
+        @keyframes marquee { to { transform: translateX(-50%); } }
+
+        .process-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 2rem; text-align: center; }
+        .process-card { background: var(--card-bg); padding: 2rem; border-radius: 1rem; box-shadow: 0 5px 15px var(--shadow-color); transition: transform 0.3s; }
+        .process-card:hover { transform: translateY(-8px); }
+        .process-icon { width: 70px; height: 70px; margin: 0 auto 1rem; border-radius: 50%; background: var(--gradient); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 1.7rem; }
+
+        .filters { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 2rem; }
+        .filter-btn { font-family: inherit; font-weight: 600; padding: 0.5rem 1.25rem; border-radius: 2rem; border: 2px solid var(--primary); background: transparent; color: var(--primary); cursor: pointer; }
+        .filter-btn.active, .filter-btn:hover { background: var(--primary); color: #fff; }
+        .project-card.hidden { display: none; }
+
+        .project-art { height: 200px; overflow: hidden; background: var(--gradient); }
+        .project-art svg { width: 100%; height: 100%; display: block; transition: transform 0.5s; }
+        .project-card:hover .project-art svg { transform: scale(1.08); }
+
+        .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.5rem; margin-top: 2rem; }
+        .contact-card { background: var(--card-bg); padding: 1.5rem; border-radius: 1rem; box-shadow: 0 5px 15px var(--shadow-color); }
+        .contact-card > i { font-size: 2rem; color: var(--secondary); }
+        .contact-card p { margin: 0.5rem 0 1rem; font-weight: 600; overflow-wrap: anywhere; }
+        .contact-card .btn { width: 100%; margin-top: 0.5rem; font-family: inherit; }
+        .contact-form { margin-top: 2rem; display: grid; gap: 1rem; background: var(--card-bg); padding: 2rem; border-radius: 1rem; box-shadow: 0 5px 15px var(--shadow-color); }
+        .contact-form input, .contact-form textarea { width: 100%; padding: 0.8rem 1rem; border-radius: 0.5rem; border: 1px solid rgba(128,128,128,0.4); background: var(--bg); color: var(--text); font: inherit; }
+        .form-buttons { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+        .form-buttons .btn { font-family: inherit; font-size: 1rem; }
+
+        .float-btn { position: fixed; right: 20px; width: 52px; height: 52px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 1.5rem; z-index: 999; border: none; cursor: pointer; box-shadow: 0 5px 15px rgba(0,0,0,0.3); text-decoration: none; }
+        .wa-float { bottom: 20px; background: #25d366; }
+        .top-btn { bottom: 84px; background: var(--primary); opacity: 0; pointer-events: none; transition: opacity 0.3s; }
+        .top-btn.show { opacity: 1; pointer-events: auto; }
+        .wa-menu { position: fixed; right: 20px; bottom: 84px; display: none; flex-direction: column; gap: 0.5rem; z-index: 1000; }
+        .wa-menu.open { display: flex; }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+            #particles { display: none; }
+        }
     </style>
 </head>
 <body>
@@ -421,7 +470,7 @@
 
                     <div class="project-buttons">
                         <a href="#projects" class="btn btn-primary"><i class="fas fa-project-diagram"></i> View My Projects</a>
-                        <a href="#" class="btn btn-outline"><i class="fas fa-download"></i> Download Resume</a>
+                        <a href="#contact" class="btn btn-outline"><i class="fas fa-paper-plane"></i> Hire / Contact Me</a>
                     </div>
                 </div>
                 <div class="profile-images fade-in">
@@ -433,6 +482,8 @@
                 </div>
             </div>
         </section>
+
+        <div class="marquee" aria-hidden="true"><div class="marquee-track"><span><i class="fas fa-file-excel"></i>Excel</span><span><i class="fas fa-code"></i>VBA</span><span><i class="fab fa-python"></i>Python</span><span><i class="fab fa-google"></i>Apps Script</span><span><i class="fab fa-js"></i>JavaScript</span><span><i class="fab fa-html5"></i>HTML & CSS</span><span><i class="fas fa-robot"></i>AI Tools</span><span><i class="fas fa-chart-line"></i>OEE Dashboards</span><span><i class="fas fa-tags"></i>Label Systems</span><span><i class="fas fa-file-excel"></i>Excel</span><span><i class="fas fa-code"></i>VBA</span><span><i class="fab fa-python"></i>Python</span><span><i class="fab fa-google"></i>Apps Script</span><span><i class="fab fa-js"></i>JavaScript</span><span><i class="fab fa-html5"></i>HTML & CSS</span><span><i class="fas fa-robot"></i>AI Tools</span><span><i class="fas fa-chart-line"></i>OEE Dashboards</span><span><i class="fas fa-tags"></i>Label Systems</span></div></div>
 
         <section class="stats" id="stats">
             <div class="section-content fade-in">
@@ -534,15 +585,26 @@
             </div>
         </section>
 
-        <section class="projects" id="projects">
+        <section id="process">
             <div class="section-content fade-in">
+                <h2 class="section-title">How I Work</h2>
+                <div class="process-grid">
+                    <div class="process-card"><div class="process-icon"><i class="fas fa-search"></i></div><h3>1. Understand</h3><p>Study the daily manual work and find where time is lost.</p></div>
+                    <div class="process-card"><div class="process-icon"><i class="fas fa-pencil-ruler"></i></div><h3>2. Design</h3><p>Plan a simple screen and data flow that operators can use.</p></div>
+                    <div class="process-card"><div class="process-icon"><i class="fas fa-cogs"></i></div><h3>3. Automate</h3><p>Build it with Excel, VBA, Apps Script, Python or web tools.</p></div>
+                    <div class="process-card"><div class="process-icon"><i class="fas fa-rocket"></i></div><h3>4. Improve</h3><p>Test on the floor, collect feedback and keep refining.</p></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="projects" id="projects">
+            <div class="section-content">
                 <h2 class="section-title">Featured Projects</h2>
+                <div class="filters"><button type="button" class="filter-btn active" data-filter="all">All</button><button type="button" class="filter-btn" data-filter="oee">OEE</button><button type="button" class="filter-btn" data-filter="label">Labels</button><button type="button" class="filter-btn" data-filter="auto">AI &amp; Automation</button><button type="button" class="filter-btn" data-filter="inventory">Inventory</button></div>
                 <div class="projects-grid">
                     
-                    <div class="project-card fade-in">
-                        <div class="project-image-placeholder">
-                            <i class="fas fa-tags"></i>
-                        </div>
+                    <div class="project-card fade-in" data-cat="label">
+                        <div class="project-art"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Label illustration"><circle cx="290" cy="20" r="80" fill="#fff" opacity=".12"/><circle cx="20" cy="190" r="70" fill="#fff" opacity=".12"/><rect x="50" y="30" width="220" height="140" rx="12" fill="#fff" opacity=".95"/><rect x="75" y="50" width="110" height="10" rx="5" fill="#6366f1"/><rect x="75" y="70" width="170" height="8" rx="4" fill="#cbd5e1"/><rect x="75" y="95" width="3" height="45" fill="#1e293b"/><rect x="84" y="95" width="6" height="45" fill="#1e293b"/><rect x="93" y="95" width="5" height="45" fill="#1e293b"/><rect x="102" y="95" width="4" height="45" fill="#1e293b"/><rect x="111" y="95" width="3" height="45" fill="#1e293b"/><rect x="120" y="95" width="6" height="45" fill="#1e293b"/><rect x="129" y="95" width="5" height="45" fill="#1e293b"/><rect x="138" y="95" width="4" height="45" fill="#1e293b"/><rect x="147" y="95" width="3" height="45" fill="#1e293b"/><rect x="156" y="95" width="6" height="45" fill="#1e293b"/><rect x="165" y="95" width="5" height="45" fill="#1e293b"/><rect x="174" y="95" width="4" height="45" fill="#1e293b"/><rect x="183" y="95" width="3" height="45" fill="#1e293b"/><rect x="192" y="95" width="6" height="45" fill="#1e293b"/><rect x="201" y="95" width="5" height="45" fill="#1e293b"/><rect x="210" y="95" width="4" height="45" fill="#1e293b"/><rect x="219" y="95" width="3" height="45" fill="#1e293b"/><rect x="228" y="95" width="6" height="45" fill="#1e293b"/><rect x="237" y="95" width="5" height="45" fill="#1e293b"/><rect x="75" y="148" width="90" height="7" rx="3" fill="#94a3b8"/></svg></div>
                         <div class="project-content">
                             <h3 class="project-title">AISB Label Generator</h3>
                             <div class="tech-stack">
@@ -560,10 +622,8 @@
                         </div>
                     </div>
 
-                    <div class="project-card fade-in">
-                        <div class="project-image-placeholder">
-                            <i class="fas fa-file-pdf"></i>
-                        </div>
+                    <div class="project-card fade-in" data-cat="auto">
+                        <div class="project-art"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" role="img" aria-label="PDF to Excel illustration"><circle cx="290" cy="20" r="80" fill="#fff" opacity=".12"/><circle cx="20" cy="190" r="70" fill="#fff" opacity=".12"/><rect x="50" y="30" width="220" height="140" rx="12" fill="#fff" opacity=".95"/><rect x="70" y="50" width="70" height="100" rx="6" fill="#ef4444"/><text x="105" y="106" font-size="22" font-weight="bold" fill="#fff" text-anchor="middle" font-family="Arial">PDF</text><path d="M150 100h25m-9-9 9 9-9 9" stroke="#6366f1" stroke-width="5" fill="none"/><rect x="185" y="55" width="22" height="17" fill="#10b981"/><rect x="209" y="55" width="22" height="17" fill="#10b981"/><rect x="233" y="55" width="22" height="17" fill="#10b981"/><rect x="185" y="74" width="22" height="17" fill="#d1fae5"/><rect x="209" y="74" width="22" height="17" fill="#d1fae5"/><rect x="233" y="74" width="22" height="17" fill="#d1fae5"/><rect x="185" y="93" width="22" height="17" fill="#d1fae5"/><rect x="209" y="93" width="22" height="17" fill="#d1fae5"/><rect x="233" y="93" width="22" height="17" fill="#d1fae5"/><rect x="185" y="112" width="22" height="17" fill="#d1fae5"/><rect x="209" y="112" width="22" height="17" fill="#d1fae5"/><rect x="233" y="112" width="22" height="17" fill="#d1fae5"/><rect x="185" y="131" width="22" height="17" fill="#d1fae5"/><rect x="209" y="131" width="22" height="17" fill="#d1fae5"/><rect x="233" y="131" width="22" height="17" fill="#d1fae5"/></svg></div>
                         <div class="project-content">
                             <h3 class="project-title">PDF to Excel AI Converter</h3>
                             <div class="tech-stack">
@@ -584,10 +644,8 @@
                         </div>
                     </div>
 
-                    <div class="project-card fade-in">
-                        <div class="project-image-placeholder">
-                            <i class="fas fa-chart-line"></i>
-                        </div>
+                    <div class="project-card fade-in" data-cat="oee">
+                        <div class="project-art"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" role="img" aria-label="OEE chart illustration"><circle cx="290" cy="20" r="80" fill="#fff" opacity=".12"/><circle cx="20" cy="190" r="70" fill="#fff" opacity=".12"/><rect x="50" y="30" width="220" height="140" rx="12" fill="#fff" opacity=".95"/><rect x="75" y="105" width="18" height="45" rx="4" fill="#6366f1"/><rect x="103" y="80" width="18" height="70" rx="4" fill="#10b981"/><rect x="131" y="95" width="18" height="55" rx="4" fill="#6366f1"/><rect x="159" y="60" width="18" height="90" rx="4" fill="#10b981"/><rect x="187" y="75" width="18" height="75" rx="4" fill="#6366f1"/><rect x="215" y="50" width="18" height="100" rx="4" fill="#10b981"/><path d="M84 90 112 68 140 78 168 48 196 60 224 40" stroke="#f59e0b" stroke-width="4" fill="none"/></svg></div>
                         <div class="project-content">
                             <h3 class="project-title">OEE Tracker</h3>
                             <div class="tech-stack">
@@ -605,10 +663,8 @@
                         </div>
                     </div>
 
-                    <div class="project-card fade-in">
-                        <div class="project-image-placeholder">
-                            <i class="fas fa-boxes"></i>
-                        </div>
+                    <div class="project-card fade-in" data-cat="inventory">
+                        <div class="project-art"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Inventory illustration"><circle cx="290" cy="20" r="80" fill="#fff" opacity=".12"/><circle cx="20" cy="190" r="70" fill="#fff" opacity=".12"/><rect x="50" y="30" width="220" height="140" rx="12" fill="#fff" opacity=".95"/><rect x="90" y="105" width="44" height="40" rx="4" fill="#f59e0b"/><rect x="107" y="105" width="10" height="14" fill="#fff" opacity=".7"/><rect x="138" y="105" width="44" height="40" rx="4" fill="#6366f1"/><rect x="155" y="105" width="10" height="14" fill="#fff" opacity=".7"/><rect x="186" y="105" width="44" height="40" rx="4" fill="#10b981"/><rect x="203" y="105" width="10" height="14" fill="#fff" opacity=".7"/><rect x="114" y="60" width="44" height="40" rx="4" fill="#10b981"/><rect x="131" y="60" width="10" height="14" fill="#fff" opacity=".7"/><rect x="162" y="60" width="44" height="40" rx="4" fill="#f59e0b"/><rect x="179" y="60" width="10" height="14" fill="#fff" opacity=".7"/><rect x="75" y="148" width="170" height="7" rx="3" fill="#64748b"/></svg></div>
                         <div class="project-content">
                             <h3 class="project-title">Subcon Inventory Tracker</h3>
                             <div class="tech-stack">
@@ -622,6 +678,56 @@
                             <p>An advanced Excel tool for managing parts sent to subcontractors without losing track of numbers.</p>
                             <div class="project-buttons">
                                 <a href="https://drive.google.com/file/d/10Ms7RVrhpfHq940JEA50kU4wJgrNMi-Y/view?usp=sharing" class="btn btn-primary" target="_blank"><i class="fab fa-google-drive"></i> Open in Drive</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="project-card fade-in" data-cat="oee">
+                        <div class="project-art"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" role="img" aria-label="OEE System - Advanced"><circle cx="290" cy="20" r="80" fill="#fff" opacity=".12"/><circle cx="20" cy="190" r="70" fill="#fff" opacity=".12"/><rect x="50" y="30" width="220" height="140" rx="12" fill="#fff" opacity=".95"/><circle cx="95" cy="90" r="27" fill="none" stroke="#e2e8f0" stroke-width="9"/><circle cx="95" cy="90" r="27" fill="none" stroke="#6366f1" stroke-width="9" stroke-dasharray="140 170" transform="rotate(-90 95 90)"/><circle cx="160" cy="90" r="27" fill="none" stroke="#e2e8f0" stroke-width="9"/><circle cx="160" cy="90" r="27" fill="none" stroke="#10b981" stroke-width="9" stroke-dasharray="120 170" transform="rotate(-90 160 90)"/><circle cx="225" cy="90" r="27" fill="none" stroke="#e2e8f0" stroke-width="9"/><circle cx="225" cy="90" r="27" fill="none" stroke="#f59e0b" stroke-width="9" stroke-dasharray="155 170" transform="rotate(-90 225 90)"/><text x="95" y="142" font-size="13" font-family="Arial" fill="#1e293b" text-anchor="middle">Avail.</text><text x="160" y="142" font-size="13" font-family="Arial" fill="#1e293b" text-anchor="middle">Perf.</text><text x="225" y="142" font-size="13" font-family="Arial" fill="#1e293b" text-anchor="middle">Quality</text></svg></div>
+                        <div class="project-content">
+                            <h3 class="project-title">OEE System - Advanced</h3>
+                            <div class="tech-stack"><span class="tech-badge">Apps Script</span><span class="tech-badge">Web App</span></div>
+                            <ul class="project-features">
+                                <li><i class="fas fa-check"></i> Manufacturing execution system</li>
+                                <li><i class="fas fa-check"></i> OEE monitoring</li>
+                            </ul>
+                            <p>An advanced OEE system for following production performance.</p>
+                            <div class="project-buttons">
+                                <a href="https://script.google.com/macros/s/AKfycbzysm-kZyaN70CS9ghnRjrSHimK7tWxWh0ibj2uWbT68lacc9EV1vlAkHm7Zp3Rreds_w/exec" class="btn btn-primary" target="_blank" rel="noopener"><i class="fas fa-external-link-alt"></i> Live Demo</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="project-card fade-in" data-cat="oee">
+                        <div class="project-art"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" role="img" aria-label="ShopFloor OEE Hub"><circle cx="290" cy="20" r="80" fill="#fff" opacity=".12"/><circle cx="20" cy="190" r="70" fill="#fff" opacity=".12"/><rect x="50" y="30" width="220" height="140" rx="12" fill="#fff" opacity=".95"/><rect x="75" y="105" width="18" height="45" rx="4" fill="#6366f1"/><rect x="103" y="80" width="18" height="70" rx="4" fill="#10b981"/><rect x="131" y="95" width="18" height="55" rx="4" fill="#6366f1"/><rect x="159" y="60" width="18" height="90" rx="4" fill="#10b981"/><rect x="187" y="75" width="18" height="75" rx="4" fill="#6366f1"/><rect x="215" y="50" width="18" height="100" rx="4" fill="#10b981"/><path d="M84 90 112 68 140 78 168 48 196 60 224 40" stroke="#f59e0b" stroke-width="4" fill="none"/></svg></div>
+                        <div class="project-content">
+                            <h3 class="project-title">ShopFloor OEE Hub</h3>
+                            <div class="tech-stack"><span class="tech-badge">Apps Script</span><span class="tech-badge">Web App</span></div>
+                            <ul class="project-features">
+                                <li><i class="fas fa-check"></i> Production line tracking</li>
+                                <li><i class="fas fa-check"></i> OEE reporting</li>
+                            </ul>
+                            <p>A second OEE system built to make shop floor performance easy to see.</p>
+                            <div class="project-buttons">
+                                <a href="https://script.google.com/macros/s/AKfycbxUgcOlqLLngEswnCK6RRcU84d9LKo6X5D6FIvO_boNVDDsMDn-mkHznwUy9JF-uwE/exec" class="btn btn-primary" target="_blank" rel="noopener"><i class="fas fa-external-link-alt"></i> Live Demo</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="project-card fade-in" data-cat="label">
+                        <div class="project-art"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Tesla LabelPro"><circle cx="290" cy="20" r="80" fill="#fff" opacity=".12"/><circle cx="20" cy="190" r="70" fill="#fff" opacity=".12"/><rect x="50" y="30" width="220" height="140" rx="12" fill="#fff" opacity=".95"/><rect x="75" y="50" width="110" height="10" rx="5" fill="#6366f1"/><rect x="75" y="70" width="170" height="8" rx="4" fill="#cbd5e1"/><rect x="75" y="95" width="3" height="45" fill="#1e293b"/><rect x="84" y="95" width="6" height="45" fill="#1e293b"/><rect x="93" y="95" width="5" height="45" fill="#1e293b"/><rect x="102" y="95" width="4" height="45" fill="#1e293b"/><rect x="111" y="95" width="3" height="45" fill="#1e293b"/><rect x="120" y="95" width="6" height="45" fill="#1e293b"/><rect x="129" y="95" width="5" height="45" fill="#1e293b"/><rect x="138" y="95" width="4" height="45" fill="#1e293b"/><rect x="147" y="95" width="3" height="45" fill="#1e293b"/><rect x="156" y="95" width="6" height="45" fill="#1e293b"/><rect x="165" y="95" width="5" height="45" fill="#1e293b"/><rect x="174" y="95" width="4" height="45" fill="#1e293b"/><rect x="183" y="95" width="3" height="45" fill="#1e293b"/><rect x="192" y="95" width="6" height="45" fill="#1e293b"/><rect x="201" y="95" width="5" height="45" fill="#1e293b"/><rect x="210" y="95" width="4" height="45" fill="#1e293b"/><rect x="219" y="95" width="3" height="45" fill="#1e293b"/><rect x="228" y="95" width="6" height="45" fill="#1e293b"/><rect x="237" y="95" width="5" height="45" fill="#1e293b"/><rect x="75" y="148" width="90" height="7" rx="3" fill="#94a3b8"/></svg></div>
+                        <div class="project-content">
+                            <h3 class="project-title">Tesla LabelPro</h3>
+                            <div class="tech-stack"><span class="tech-badge">Web App</span><span class="tech-badge">Supabase</span></div>
+                            <ul class="project-features">
+                                <li><i class="fas fa-check"></i> Serial &amp; batch labels</li>
+                                <li><i class="fas fa-check"></i> Label reprint</li>
+                                <li><i class="fas fa-check"></i> Part manager</li>
+                                <li><i class="fas fa-check"></i> History search &amp; CSV export</li>
+                            </ul>
+                            <p>A label generation system for Tesla part labels, with traceable serial and batch history.</p>
+                            <div class="project-buttons">
+                                <a href="https://ramashishproject.github.io/Project_Supabase/" class="btn btn-primary" target="_blank" rel="noopener"><i class="fas fa-external-link-alt"></i> Live Demo</a>
                             </div>
                         </div>
                     </div>
@@ -642,12 +748,32 @@
                 <h2 class="section-title">Get In Touch</h2>
                 <p>Have a project in mind or just want to say hello? Feel free to reach out through any of these platforms!</p>
                 
-                <div class="contact-links">
-                    <a href="mailto:ramashishmuraw147@gmail.com" class="btn btn-primary"><i class="fas fa-envelope"></i> Email Me</a>
-                    <a href="#" class="btn btn-outline"><i class="fab fa-whatsapp"></i> WhatsApp</a>
-                    <a href="#" class="btn btn-outline"><i class="fab fa-linkedin"></i> LinkedIn</a>
-                    <a href="#" class="btn btn-outline"><i class="fab fa-github"></i> GitHub</a>
+                <div class="contact-grid">
+                    <div class="contact-card"><i class="fab fa-whatsapp"></i><h3>Malaysia</h3><p>+60 14-707 4758</p>
+                        <a class="btn btn-primary" href="https://wa.me/60147074758?text=Hello%20Ram%20Ashish%2C%20I%20saw%20your%20portfolio." target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+                        <a class="btn btn-outline" href="tel:+60147074758"><i class="fas fa-phone"></i> Call</a>
+                    </div>
+                    <div class="contact-card"><i class="fab fa-whatsapp"></i><h3>Nepal</h3><p>+977 970-6671228</p>
+                        <a class="btn btn-primary" href="https://wa.me/9779706671228?text=Hello%20Ram%20Ashish%2C%20I%20saw%20your%20portfolio." target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+                        <a class="btn btn-outline" href="tel:+9779706671228"><i class="fas fa-phone"></i> Call</a>
+                    </div>
+                    <div class="contact-card"><i class="fas fa-envelope"></i><h3>Email</h3><p>ramashishmuraw143@gmail.com</p>
+                        <a class="btn btn-primary" href="mailto:ramashishmuraw143@gmail.com"><i class="fas fa-envelope"></i> Email Me</a>
+                        <button type="button" class="btn btn-outline" id="copyEmail"><i class="fas fa-copy"></i> Copy Email</button>
+                    </div>
                 </div>
+                <div class="contact-links"><a href="https://github.com/ramashishproject" class="btn btn-outline" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub</a></div>
+
+                <form class="contact-form" id="contactForm">
+                    <h3>Send a Quick Message</h3>
+                    <input type="text" id="cfName" placeholder="Your name" aria-label="Your name" required>
+                    <textarea id="cfMsg" rows="4" placeholder="Your message" aria-label="Your message" required></textarea>
+                    <div class="form-buttons">
+                        <button type="submit" class="btn btn-primary" value="my"><i class="fab fa-whatsapp"></i> WhatsApp Malaysia</button>
+                        <button type="submit" class="btn btn-primary" value="np"><i class="fab fa-whatsapp"></i> WhatsApp Nepal</button>
+                        <button type="submit" class="btn btn-outline" value="email"><i class="fas fa-envelope"></i> Send by Email</button>
+                    </div>
+                </form>
                 <p style="margin-top: 1.5rem;"><i class="fas fa-map-marker-alt" style="color: var(--primary);"></i> Based in Malaysia</p>
             </div>
         </section>
@@ -655,13 +781,20 @@
 
     <footer>
         <div class="social-links">
-             <a href="mailto:ramashishmuraw147@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
-             <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
-             <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
-             <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+             <a href="mailto:ramashishmuraw143@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+             <a href="https://github.com/ramashishproject" aria-label="GitHub" target="_blank" rel="noopener"><i class="fab fa-github"></i></a>
+             <a href="https://wa.me/60147074758?text=Hello%20Ram%20Ashish%2C%20I%20saw%20your%20portfolio." aria-label="WhatsApp Malaysia" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i></a>
         </div>
         <p class="copyright">© 2026 Ram Ashish. All Rights Reserved.</p>
     </footer>
+
+    <canvas id="particles" aria-hidden="true"></canvas>
+    <button type="button" class="float-btn top-btn" id="topBtn" aria-label="Back to top"><i class="fas fa-arrow-up"></i></button>
+    <div class="wa-menu" id="waMenu">
+        <a class="btn btn-primary" href="https://wa.me/60147074758?text=Hello%20Ram%20Ashish%2C%20I%20saw%20your%20portfolio." target="_blank" rel="noopener">Malaysia WhatsApp</a>
+        <a class="btn btn-primary" href="https://wa.me/9779706671228?text=Hello%20Ram%20Ashish%2C%20I%20saw%20your%20portfolio." target="_blank" rel="noopener">Nepal WhatsApp</a>
+    </div>
+    <button type="button" class="float-btn wa-float" id="waBtn" aria-label="Chat on WhatsApp"><i class="fab fa-whatsapp"></i></button>
 
     <script>
         document.addEventListener('DOMContentLoaded', () => {
@@ -679,14 +812,15 @@
                 }
             };
 
-            const savedTheme = localStorage.getItem('theme');
+            let savedTheme = null;
+            try { savedTheme = localStorage.getItem('theme'); } catch (e) {}
             if (savedTheme) applyTheme(savedTheme);
 
             themeToggleButton.addEventListener('click', () => {
                 const isDarkMode = body.classList.toggle('dark-mode');
                 const newTheme = isDarkMode ? 'dark' : 'light';
                 applyTheme(newTheme);
-                localStorage.setItem('theme', newTheme);
+                try { localStorage.setItem('theme', newTheme); } catch (e) {}
             });
 
             // Mobile Menu Toggle
@@ -767,11 +901,96 @@
                         }
                     }
                 });
-            }, { threshold: 0.1 });
+            }, { threshold: 0.05 });
 
             document.querySelectorAll('.fade-in, .stat-number').forEach(element => {
                 observer.observe(element);
             });
+
+            // Project filters
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            filterBtns.forEach(btn => btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.toggle('active', b === btn));
+                document.querySelectorAll('.project-card').forEach(card => {
+                    const show = btn.dataset.filter === 'all' || card.dataset.cat === btn.dataset.filter;
+                    card.classList.toggle('hidden', !show);
+                    if (show) card.classList.add('is-visible');
+                });
+            }));
+
+            // Back to top + highlight current menu item
+            const topBtn = document.getElementById('topBtn');
+            const links = document.querySelectorAll('#navMenu a');
+            window.addEventListener('scroll', () => {
+                topBtn.classList.toggle('show', window.scrollY > 500);
+                let current = 'home';
+                links.forEach(a => {
+                    const sec = document.querySelector(a.getAttribute('href'));
+                    if (sec && sec.getBoundingClientRect().top <= 150) current = sec.id;
+                });
+                links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + current));
+            });
+            topBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+            // Floating WhatsApp menu
+            document.getElementById('waBtn').addEventListener('click', () => document.getElementById('waMenu').classList.toggle('open'));
+
+            // Copy email
+            const copyBtn = document.getElementById('copyEmail');
+            copyBtn.addEventListener('click', () => {
+                const fail = () => window.prompt('Copy this email:', 'ramashishmuraw143@gmail.com');
+                if (!navigator.clipboard) return fail();
+                navigator.clipboard.writeText('ramashishmuraw143@gmail.com').then(() => {
+                    copyBtn.textContent = 'Copied!';
+                    setTimeout(() => copyBtn.innerHTML = '<i class="fas fa-copy"></i> Copy Email', 2000);
+                }, fail);
+            });
+
+            // Contact form -> WhatsApp or email
+            document.getElementById('contactForm').addEventListener('submit', e => {
+                e.preventDefault();
+                const name = document.getElementById('cfName').value.trim();
+                const msg = document.getElementById('cfMsg').value.trim();
+                const text = encodeURIComponent(`Hello Ram Ashish, I am ${name}.\n${msg}`);
+                const via = e.submitter ? e.submitter.value : 'my';
+                if (via === 'email') {
+                    window.location.href = `mailto:ramashishmuraw143@gmail.com?subject=${encodeURIComponent('Portfolio message from ' + name)}&body=${text}`;
+                } else {
+                    window.open(`https://wa.me/${via === 'np' ? '9779706671228' : '60147074758'}?text=${text}`, '_blank');
+                }
+            });
+
+            // Particle network background
+            const canvas = document.getElementById('particles');
+            const ctx = canvas.getContext('2d');
+            let dots = [];
+            const resize = () => {
+                canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+                dots = Array.from({ length: Math.min(70, Math.floor(canvas.width / 18)) }, () => ({
+                    x: Math.random() * canvas.width, y: Math.random() * canvas.height,
+                    vx: (Math.random() - 0.5) * 0.5, vy: (Math.random() - 0.5) * 0.5
+                }));
+            };
+            const draw = () => {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                ctx.fillStyle = ctx.strokeStyle = '#6366f1';
+                dots.forEach((d, i) => {
+                    d.x += d.vx; d.y += d.vy;
+                    if (d.x < 0 || d.x > canvas.width) d.vx *= -1;
+                    if (d.y < 0 || d.y > canvas.height) d.vy *= -1;
+                    ctx.globalAlpha = 0.45;
+                    ctx.beginPath(); ctx.arc(d.x, d.y, 2, 0, Math.PI * 2); ctx.fill();
+                    dots.slice(i + 1).forEach(o => {
+                        const dist = Math.hypot(d.x - o.x, d.y - o.y);
+                        if (dist < 120) {
+                            ctx.globalAlpha = 0.2 * (1 - dist / 120);
+                            ctx.beginPath(); ctx.moveTo(d.x, d.y); ctx.lineTo(o.x, o.y); ctx.stroke();
+                        }
+                    });
+                });
+                requestAnimationFrame(draw);
+            };
+            resize(); window.addEventListener('resize', resize); draw();
         });
     </script>
 </body>
